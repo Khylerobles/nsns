@@ -1,39 +1,4 @@
-local StarterPlayerService game: GetService("StarterPlayer")
-
-local Players game: GetService("Players")
-
-local characterModel = script: FindFirstChildOfClass("Model")
-
-local morphPad workspace: WaitForChild("MorphPad")
-
-local touched = {}
-
-morphPad. Touched: Connect(function(hitPart)
-
-local character hitPart. Parent
-
-local humanoid: Humanoid character: FindFirstChild("Humanoid")
-
-if not humanoid then return end
-
-local player Players: GetPlayerFromCharacter (character)
-
-if touched [player. Name] then return end
-
-touched [player. Name] = true
-
-local newStarter characterModel:Clone()
-
-newStarter.Name = "StarterCharacter"
-
-newStarter. PrimaryPart = newStarter: WaitForChild("HumanoidRootPart")
-
-newStarter. Parent StarterPlayerService
-
-player: LoadCharacter (newStarter)
-
-task.wait(5)
-
-touched [player. Name] = false
-
-end)
+local args = {
+game:GetService("ReplicatedStorage"):WaitForChild("Morphs"):WaitForChild("Diwani")
+}
+game:GetService("ReplicatedStorage"):WaitForChild("CharChange"):FireServer(unpack(args))
